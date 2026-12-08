@@ -79,4 +79,51 @@ public class PaymentEntity {
         this.status = PaymentStatus.CREATED;
         this.idempotencyKey = idempotencyKey;
     }
+
+    private void changeStatus(PaymentStatus newStatus) {
+        if (newStatus == null) {
+            throw new IllegalArgumentException(
+                    "New payment status is required"
+            );
+        }
+
+        // Verifica se a mudança de status é válida
+        boolean valid = switch (this.status) {
+            case CREATED ->
+                    newStatus == PaymentStatus.FRAUD_CHECK
+                            || newStatus == PaymentStatus.CANCELLED;
+
+            case FRAUD_CHECK ->
+                    newStatus == PaymentStatus.PAID
+                            || newStatus == PaymentStatus.REJECTED
+                            || newStatus == PaymentStatus.CANCELLED;
+
+            case PAID, REJECTED, CANCELLED -> false;
+        };
+
+        if (!valid) {
+            throw new IllegalStateException(
+                    "Invalid payment status transition: "
+                            + this.status + " -> " + newStatus
+            );
+        }
+
+        this.status = newStatus;
+    }
+
+    public void startFraudCheck() {
+        changeStatus(PaymentStatus.FRAUD_CHECK);
+    }
+
+    public void approve() {
+        changeStatus(PaymentStatus.PAID);
+    }
+
+    public void reject() {
+        changeStatus(PaymentStatus.REJECTED);
+    }
+
+    public void cancel() {
+        changeStatus(PaymentStatus.CANCELLED);
+    }
 }
