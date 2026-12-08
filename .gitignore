@@ -1,0 +1,138 @@
+# ============================================================
+# Segredos e ambiente (NUNCA commitar)
+# ============================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+*-secret.yaml
+*-secret.yml
+
+# ============================================================
+# Java / Maven / Gradle
+# ============================================================
+target/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.log
+hs_err_pid*
+.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+!gradle/wrapper/gradle-wrapper.jar
+dependency-reduced-pom.xml
+.flattened-pom.xml
+
+# Spring Boot
+spring-shell.log
+application-local.yml
+application-local.properties
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.python-version
+*.egg-info/
+.eggs/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ============================================================
+# ML: dataset e artefatos pesados
+# (documente como baixar o dataset no ml/README.md)
+# ============================================================
+ml/data/
+ml/**/*.csv
+ml/**/*.parquet
+ml/mlruns/
+# Se quiser versionar o modelo final do serviço, remova a linha abaixo
+# ou use Git LFS.
+# services/fraud-service/models/*.joblib
+
+# ============================================================
+# Docker / Compose / Kubernetes
+# ============================================================
+docker-compose.override.yml
+.docker/
+*.tar
+kind-kubeconfig*
+kubeconfig*
+
+# ============================================================
+# Observabilidade e dados locais
+# ============================================================
+infra/**/data/
+*.sqlite
+*.db
+pgdata/
+kafka-data/
+grafana-data/
+prometheus-data/
+
+# ============================================================
+# Testes de carga e relatórios
+# ============================================================
+scripts/load-test/results/
+*.har
+test-results/
+surefire-reports/
+failsafe-reports/
+
+# ============================================================
+# IDEs e editores
+# ============================================================
+.idea/
+*.iml
+*.iws
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.project
+.classpath
+.settings/
+.factorypath
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Sistema operacional
+# ============================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ============================================================
+# Node (caso use ferramentas de docs ou k6 com npm)
+# ============================================================
+node_modules/
+npm-debug.log*
+
+# ============================================================
+# Temporários
+# ============================================================
+tmp/
+temp/
+*.tmp
+*.bak
